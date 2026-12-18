@@ -19,3 +19,5 @@ llm_test.py
 multi_turn_interaction.py
 check_models.py
 test_email_config.py
+test_otp.py
+test_otp_email.py
