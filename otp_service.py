@@ -5,7 +5,7 @@ import hmac
 from datetime import datetime, timedelta, timezone
 
 
-OTP_EXPIRY_MINUTES = 2
+OTP_EXPIRY_MINUTES = 5
 
 
 def generate_otp() -> str:
@@ -33,7 +33,7 @@ def verify_otp(entered_otp: str, stored_hash: str) -> bool:
 
 def get_otp_expiry() -> datetime:
     """
-    Calculate OTP expiry time (2 minutes).
+    Calculate OTP expiry time (5 minutes).
     """
     return datetime.now(timezone.utc) + timedelta(
         minutes=OTP_EXPIRY_MINUTES
