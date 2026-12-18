@@ -5,6 +5,7 @@ from models import User
 from databases import Base, engine, get_db
 from sqlalchemy.orm import Session
 from auth import hash_password, verify_password
+from email_service import send_registration_email
 
 
 class PromptRequest(BaseModel):
@@ -73,7 +74,20 @@ def signup(request: SignUp, db : Session = Depends(get_db)):
         db.rollback
         raise
 
-    return {"message" : "Registered succesfully!"}
+    try:
+        send_registration_email(
+            to_email=new_user.email, name=new_user.name
+        )
+        email_status = "Email sent successfully"
+
+    except Exception as e:
+        print(f"Email sending failed: {e}")
+        email_status = "Registration successful, but email could not be sent"
+
+    return {"message" : "Registered succesfully!",
+            "email_status": email_status
+            }
+
 
 @app.post("/login", response_model=LoginResponse)
 def login(request : LoginRequest, db : Session = Depends(get_db)):
