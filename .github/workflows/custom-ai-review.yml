@@ -3,7 +3,7 @@ name: Custom AI PR Review
 on:
   pull_request:
     branches:
-      - develoepment
+      - developement
     types: [opened, synchronize, ready_for_review, unlabeled]
 
 permissions:
