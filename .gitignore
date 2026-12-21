@@ -21,3 +21,4 @@ check_models.py
 test_email_config.py
 test_otp.py
 test_otp_email.py
+test_db.py
