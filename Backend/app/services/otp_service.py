@@ -5,7 +5,7 @@ import hmac
 from datetime import datetime, timedelta, timezone
 
 
-OTP_EXPIRY_MINUTES = 5
+OTP_EXPIRY_MINUTES = 2
 
 
 def generate_otp() -> str:

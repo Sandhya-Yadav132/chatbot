@@ -22,3 +22,7 @@ class SignUp(BaseModel):
     name : str
     email : EmailStr
     password : str
+
+class RegistrationOTPVerifyRequest(BaseModel):
+    email: EmailStr
+    otp: str
