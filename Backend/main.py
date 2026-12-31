@@ -24,6 +24,8 @@ from datetime import datetime, timezone
 
 from fastapi.middleware.cors import CORSMiddleware
 
+from sqlalchemy.exc import IntegrityError
+
 
 app = FastAPI(
     title="My First Chatbot"
@@ -342,6 +344,14 @@ def verify_registration_otp(
         pending.used_at = now
         db.commit()
         db.refresh(new_user)
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Email already registered."
+        )
+
     except Exception:
         db.rollback()
         raise
